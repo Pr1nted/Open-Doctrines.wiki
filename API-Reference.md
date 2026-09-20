@@ -13,7 +13,7 @@ into your memory after a call returns.
 ## Index
 
 - **Core** (`gearbox:core`): [log](#log), [env](#env), [abort](#abort), [fuel_budget](#fuel-budget)
-- **GameState.Read** (`gearbox:gamestate.read`): [turn_number](#turn-number), [country_count](#country-count), [country_at](#country-at), [country_name](#country-name), [country_treasury](#country-treasury), [country_province_count](#country-province-count), [province_population](#province-population), [province_owner](#province-owner)
+- **GameState.Read** (`gearbox:gamestate.read`): [turn_number](#turn-number), [country_count](#country-count), [country_at](#country-at), [country_name](#country-name), [country_treasury](#country-treasury), [country_province_count](#country-province-count), [province_population](#province-population), [province_owner](#province-owner), [country_exists](#country-exists), [province_exists](#province-exists)
 - **UI** (`gearbox:ui`): [panel_register](#panel-register), [draw_rect](#draw-rect), [draw_text](#draw-text), [button](#button), [draw_line](#draw-line), [draw_circle](#draw-circle), [draw_image](#draw-image), [draw_text_sized](#draw-text-sized), [measure_text](#measure-text), [panel_width](#panel-width), [panel_height](#panel-height), [panel_set_visible](#panel-set-visible), [mouse_x](#mouse-x), [mouse_y](#mouse-y), [mouse_inside](#mouse-inside), [theme_accent](#theme-accent), [set_theme_accent](#set-theme-accent)
 - **Assets** (`gearbox:assets`): [size](#size), [read](#read)
 - **Audio** (`gearbox:audio`): [play](#play), [stop](#stop), [set_volume](#set-volume), [is_playing](#is-playing)
@@ -28,12 +28,16 @@ into your memory after a call returns.
 - **Military.Write** (`gearbox:military.write`): [order_army_move](#order-army-move), [order_ship_move](#order-ship-move), [order_ship_engage](#order-ship-engage), [order_ship_bombard](#order-ship-bombard)
 - **Research.Read** (`gearbox:research.read`): [node_count](#node-count), [node_id](#node-id), [node_name](#node-name), [node_category](#node-category), [node_cost](#node-cost), [country_has_researched](#country-has-researched), [country_funding](#country-funding), [country_research_groups](#country-research-groups)
 - **Research.Write** (`gearbox:research.write`): [set_country_funding](#set-country-funding), [set_country_research_groups](#set-country-research-groups)
-- **Politics.Read** (`gearbox:politics.read`): [country_compass_econ](#country-compass-econ), [country_compass_social](#country-compass-social), [province_unrest](#province-unrest), [policy_count](#policy-count), [policy_id](#policy-id), [policy_name](#policy-name), [country_has_policy](#country-has-policy), [province_minority_count](#province-minority-count), [province_minority_name](#province-minority-name), [province_minority_share](#province-minority-share), [country_district_count](#country-district-count), [country_district_name](#country-district-name), [country_district_share](#country-district-share), [country_district_province_count](#country-district-province-count), [country_district_province](#country-district-province), [country_district_law_count](#country-district-law-count), [country_district_law](#country-district-law), [district_law_count](#district-law-count), [district_law_id](#district-law-id), [district_law_name](#district-law-name), [country_discloses](#country-discloses)
+- **Politics.Read** (`gearbox:politics.read`): [country_compass_econ](#country-compass-econ), [country_compass_social](#country-compass-social), [province_unrest](#province-unrest), [policy_count](#policy-count), [policy_id](#policy-id), [policy_name](#policy-name), [country_has_policy](#country-has-policy), [province_minority_count](#province-minority-count), [province_minority_name](#province-minority-name), [province_minority_share](#province-minority-share), [country_district_count](#country-district-count), [country_district_name](#country-district-name), [country_district_share](#country-district-share), [country_district_province_count](#country-district-province-count), [country_district_province](#country-district-province), [country_district_law_count](#country-district-law-count), [country_district_law](#country-district-law), [district_law_count](#district-law-count), [district_law_id](#district-law-id), [district_law_name](#district-law-name), [country_discloses](#country-discloses), [country_party_count](#country-party-count), [country_party_name](#country-party-name), [country_party_short_name](#country-party-short-name), [country_party_support](#country-party-support), [country_party_compass_econ](#country-party-compass-econ), [country_party_compass_social](#country-party-compass-social), [country_party_is_historical](#country-party-is-historical), [country_ruling_party](#country-ruling-party)
 - **Politics.Write** (`gearbox:politics.write`): [set_country_policy](#set-country-policy), [set_country_district_share](#set-country-district-share), [set_country_district_law](#set-country-district-law), [set_country_disclosure](#set-country-disclosure)
 - **Economy.Read** (`gearbox:economy.read`): [country_income_gross](#country-income-gross), [country_income_net](#country-income-net), [country_army_upkeep](#country-army-upkeep), [country_navy_upkeep](#country-navy-upkeep), [country_is_bankrupt](#country-is-bankrupt), [province_industry_level](#province-industry-level), [province_industry_specialization](#province-industry-specialization), [province_resource](#province-resource), [country_expenses](#country-expenses), [country_national_value](#country-national-value), [country_population](#country-population)
 - **Economy.Write** (`gearbox:economy.write`): [set_province_industry_level](#set-province-industry-level)
 - **MapEditor** (`gearbox:mapeditor`): [editor_active](#editor-active), [editor_province_count](#editor-province-count), [editor_province_at](#editor-province-at), [editor_province_population](#editor-province-population), [editor_province_industry_level](#editor-province-industry-level), [editor_province_fortification](#editor-province-fortification), [editor_province_port_level](#editor-province-port-level), [editor_province_resource](#editor-province-resource), [editor_province_compass_econ](#editor-province-compass-econ), [editor_province_compass_social](#editor-province-compass-social), [editor_set_province_population](#editor-set-province-population), [editor_set_province_industry_level](#editor-set-province-industry-level), [editor_set_province_fortification](#editor-set-province-fortification), [editor_set_province_port_level](#editor-set-province-port-level), [editor_set_province_resource](#editor-set-province-resource), [editor_set_province_compass](#editor-set-province-compass), [editor_map_name](#editor-map-name), [editor_set_map_name](#editor-set-map-name), [editor_set_author](#editor-set-author), [editor_set_license](#editor-set-license)
 - **Neural.Decide** (`gearbox:neural.decide`): [action_valid](#action-valid)
+- **Core.Protected** (`gearbox:core.protected`): [process_bytes](#process-bytes), [image_bytes](#image-bytes), [mod_count](#mod-count), [mod_id](#mod-id), [mod_name](#mod-name)
+- **Country** (`gearbox:country`): [field_add](#field-add), [field_remove](#field-remove), [field_has](#field-has), [field_count](#field-count), [field_name](#field-name), [set_number](#set-number), [get_number](#get-number), [set_text](#set-text), [get_text](#get-text)
+- **Scripts** (`gearbox:scripts`): [command_add](#command-add), [command_remove](#command-remove), [command_count](#command-count), [command_name](#command-name), [command_text](#command-text), [command_args](#command-args)
+- **Render** (`gearbox:render`): [province_tint](#province-tint), [province_label](#province-label), [clear](#clear), [tint_count](#tint-count), [label_count](#label-count)
 
 ## Core
 
@@ -203,6 +207,34 @@ Population of a province. 0 for an unknown province.
 **Returns:** `i32`
 
 Owning country, or GEARBOX_INVALID if unowned or unknown.
+
+### country_exists
+
+```wat
+(import "gearbox:gamestate.read" "country_exists" (func (param i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `country` | `i32` | opaque country handle |
+
+**Returns:** `i32`
+
+Whether a country id names a country that exists. A mod holding an id from its own storage, a save, or a previous turn has no other way to ask before using it -- a country can be annexed between turns, and every other accessor answers 0 or an empty string for a dead id, which is indistinguishable from a live country with nothing in it.
+
+### province_exists
+
+```wat
+(import "gearbox:gamestate.read" "province_exists" (func (param i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `province` | `i32` | opaque province handle |
+
+**Returns:** `i32`
+
+Whether a province id names a province that exists. Same reason as country_exists: a stored id needs a validity check that is not 'iterate every province and compare'.
 
 ## UI
 
@@ -2826,6 +2858,128 @@ The display name of regional law `index`, untranslated. Two-call sizing: call wi
 
 Whether this country publishes that figure in its profile: 1 if it does, 0 if it keeps it to itself. See the disclosure_field enum. Publishing is a decision with a consequence -- migrants read it -- rather than a display setting.
 
+### country_party_count
+
+```wat
+(import "gearbox:politics.read" "country_party_count" (func (param i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `country` | `i32` |  |
+
+**Returns:** `i32`
+
+How many parties sit in a country's legislature. 0 when the party rules are off, which is the default -- so a mod must treat 0 as 'this world has no party politics' rather than as an error.
+
+### country_party_name
+
+```wat
+(import "gearbox:politics.read" "country_party_name" (func (param i32 i32 i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `country` | `i32` |  |
+| `index` | `i32` |  |
+| `buf` | `i32` | pointer into your memory |
+| `cap` | `i32` | byte length |
+
+**Returns:** `i32`
+
+The party's name. Two-call sizing: call with cap 0 to learn the length, allocate, call again. Returns the full length either way; the copy is truncated to cap.
+
+### country_party_short_name
+
+```wat
+(import "gearbox:politics.read" "country_party_short_name" (func (param i32 i32 i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `country` | `i32` |  |
+| `index` | `i32` |  |
+| `buf` | `i32` | pointer into your memory |
+| `cap` | `i32` | byte length |
+
+**Returns:** `i32`
+
+The party's abbreviation, for a list that has to fit -- "SPD", "INC". Same two-call sizing as country_party_name. May be empty.
+
+### country_party_support
+
+```wat
+(import "gearbox:politics.read" "country_party_support" (func (param i32 i32) (result f64)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `country` | `i32` |  |
+| `index` | `i32` |  |
+
+**Returns:** `f64`
+
+That party's share of the country, 0..1. The shares of one country's parties are a partition and sum to 1, so they may be compared directly but must never be added across countries.
+
+### country_party_compass_econ
+
+```wat
+(import "gearbox:politics.read" "country_party_compass_econ" (func (param i32 i32) (result f64)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `country` | `i32` |  |
+| `index` | `i32` |  |
+
+**Returns:** `f64`
+
+Where the party stands on the economic axis, -100 (planned) to 100 (market) -- the same axis and scale as country_compass_econ, so the distance between a party and its government is meaningful.
+
+### country_party_compass_social
+
+```wat
+(import "gearbox:politics.read" "country_party_compass_social" (func (param i32 i32) (result f64)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `country` | `i32` |  |
+| `index` | `i32` |  |
+
+**Returns:** `f64`
+
+Where the party stands on the social axis, -100 (authoritarian) to 100 (libertarian). Same scale as country_compass_social.
+
+### country_party_is_historical
+
+```wat
+(import "gearbox:politics.read" "country_party_is_historical" (func (param i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `country` | `i32` |  |
+| `index` | `i32` |  |
+
+**Returns:** `i32`
+
+1 when this party is a matter of record for the scenario's date -- it existed, under this name -- and 0 when the name was generated from its stance. A mod that displays party names should say which it is showing: "Workers' Party" is a description, "SPD" is a claim. See data/parties.json.
+
+### country_ruling_party
+
+```wat
+(import "gearbox:politics.read" "country_ruling_party" (func (param i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `country` | `i32` |  |
+
+**Returns:** `i32`
+
+The index of the party that governs, or -1 if none does. That party pulls the government compass toward its own stance every turn it holds power, which is why the two are on the same scale.
+
 ## Politics.Write
 
 Import module `gearbox:politics.write`. Requires the `Politics.Write` capability in your manifest.
@@ -3389,6 +3543,388 @@ Import module `gearbox:neural.decide`. Requires the `Neural.Decide` capability i
 
 Which actions the host will accept for this module right now, one byte per action: 1 legal, 0 not. Two-call sizing, like every other copy here. MEANINGFUL ONLY INSIDE mod_ai_choose, because a legality mask is a fact about a decision in progress; outside one it returns 0 and writes nothing. Choosing an action whose byte is 0 is the same as deciding nothing -- the host keeps its own choice, because an illegal action is not a move it can make.
 
+## Core.Protected
+
+Import module `gearbox:core.protected`. Requires the `Core.Protected` capability in your manifest.
+
+### process_bytes
+
+```wat
+(import "gearbox:core.protected" "process_bytes" (func (result i64)))
+```
+
+**Returns:** `i64`
+
+Resident memory the whole game is using, in bytes. 0 where the platform does not report it -- Windows and the web build both return 0 today, and 0 means UNKNOWN rather than 'no memory'.\n\nTHIS IS A FACT ABOUT THE MACHINE, not about the game, which is why it needs its own capability. Every other reading a mod can take is deliberately opaque about the host.
+
+### image_bytes
+
+```wat
+(import "gearbox:core.protected" "image_bytes" (func (result i64)))
+```
+
+**Returns:** `i64`
+
+How large the game's own executable is on disk, in bytes. 0 if it cannot be determined. Useful to a mod that reports build size or checks it is running against the build it expects; useless for anything else, which is the point.
+
+### mod_count
+
+```wat
+(import "gearbox:core.protected" "mod_count" (func (result i32)))
+```
+
+**Returns:** `i32`
+
+How many mods are INSTALLED, enabled or not. A compatibility checker needs to see the mod it conflicts with even when that mod is switched off, because switching it on is what breaks things.
+
+### mod_id
+
+```wat
+(import "gearbox:core.protected" "mod_id" (func (param i32 i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `index` | `i32` |  |
+| `buf` | `i32` | pointer into your memory |
+| `cap` | `i32` | byte length |
+
+**Returns:** `i32`
+
+The installed mod's manifest id -- the stable one, safe to compare. Two-call sizing: call with cap 0 to learn the length, allocate, call again.
+
+### mod_name
+
+```wat
+(import "gearbox:core.protected" "mod_name" (func (param i32 i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `index` | `i32` |  |
+| `buf` | `i32` | pointer into your memory |
+| `cap` | `i32` | byte length |
+
+**Returns:** `i32`
+
+Its display name, which is for showing a player and NOT for matching on: it is author-chosen, may be translated, and two mods may share one. Match on mod_id.
+
+## Country
+
+Import module `gearbox:country`. Requires the `Country` capability in your manifest.
+
+### field_add
+
+```wat
+(import "gearbox:country" "field_add" (func (param i32 i32 i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `name` | `i32` | pointer into your memory |
+| `name_len` | `i32` | byte length |
+| `mode` | `i32` |  |
+| `type` | `i32` |  |
+
+**Returns:** `i32`
+
+Declare a field on every country. mode 0 HOLLOW, 1 PERSIST; type 0 number, 1 text.
+
+PERSIST is written into the save and read back. HOLLOW is not: the mod redeclares it on every load and fills it from whatever it can recompute, which is right for a cache and wrong for anything a player would be upset to lose.
+
+Redeclaring the same field identically SUCCEEDS -- that is what a hollow field does on every load. Redeclaring it with a different type fails, because the values already stored are of the old one. Refused for an empty name, a name over 64 bytes, or one containing anything but printable ASCII.
+
+### field_remove
+
+```wat
+(import "gearbox:country" "field_remove" (func (param i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `name` | `i32` | pointer into your memory |
+| `name_len` | `i32` | byte length |
+
+**Returns:** `i32`
+
+Forget one of YOUR fields and every country's value for it. Returns whether it existed. A mod cannot remove another mod's field: fields are keyed by (mod, name), so two mods may both add a field called morale and neither can see the other's.
+
+### field_has
+
+```wat
+(import "gearbox:country" "field_has" (func (param i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `name` | `i32` | pointer into your memory |
+| `name_len` | `i32` | byte length |
+
+**Returns:** `i32`
+
+Whether you have declared this field AND own it right now. False for a field read back from a save whose mod is not loaded -- such a field is inert, though its values are kept.
+
+### field_count
+
+```wat
+(import "gearbox:country" "field_count" (func (result i32)))
+```
+
+**Returns:** `i32`
+
+How many fields YOU have declared. Not how many exist: another mod's fields are not yours to enumerate.
+
+### field_name
+
+```wat
+(import "gearbox:country" "field_name" (func (param i32 i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `index` | `i32` |  |
+| `buf` | `i32` | pointer into your memory |
+| `cap` | `i32` | byte length |
+
+**Returns:** `i32`
+
+The name of your field at index, sorted by name so the order does not shift between runs. Two-call sizing.
+
+### set_number
+
+```wat
+(import "gearbox:country" "set_number" (func (param i32 i32 i32 f64) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `name` | `i32` | pointer into your memory |
+| `name_len` | `i32` | byte length |
+| `country` | `i32` | opaque country handle |
+| `value` | `f64` |  |
+
+**Returns:** `i32`
+
+Set a country's value for one of your NUMBER fields. Refused if the field is text, was never declared, or belongs to a mod that is not loaded.
+
+### get_number
+
+```wat
+(import "gearbox:country" "get_number" (func (param i32 i32 i32) (result f64)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `name` | `i32` | pointer into your memory |
+| `name_len` | `i32` | byte length |
+| `country` | `i32` | opaque country handle |
+
+**Returns:** `f64`
+
+A country's value, or 0 when the field or the country has none. 0 is a real value too, so a mod that needs to tell unset from zero should keep its own sentinel.
+
+### set_text
+
+```wat
+(import "gearbox:country" "set_text" (func (param i32 i32 i32 i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `name` | `i32` | pointer into your memory |
+| `name_len` | `i32` | byte length |
+| `country` | `i32` | opaque country handle |
+| `value` | `i32` | pointer into your memory |
+| `value_len` | `i32` | byte length |
+
+**Returns:** `i32`
+
+Set a country's value for one of your TEXT fields.
+
+### get_text
+
+```wat
+(import "gearbox:country" "get_text" (func (param i32 i32 i32 i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `name` | `i32` | pointer into your memory |
+| `name_len` | `i32` | byte length |
+| `country` | `i32` | opaque country handle |
+| `buf` | `i32` | pointer into your memory |
+| `cap` | `i32` | byte length |
+
+**Returns:** `i32`
+
+A country's text value, or empty. Two-call sizing.
+
+## Scripts
+
+Import module `gearbox:scripts`. Requires the `Scripts` capability in your manifest.
+
+### command_add
+
+```wat
+(import "gearbox:scripts" "command_add" (func (param i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `name` | `i32` | pointer into your memory |
+| `name_len` | `i32` | byte length |
+
+**Returns:** `i32`
+
+Claim a command name in the map script language. A script line beginning with it is then handed to your mod_script_command export, whole.
+
+FIRST COME. A script writes `reinforce FRA 3`, not a mod id and a colon, so the name is global: the first mod to claim it keeps it and the second gets false rather than a silent overwrite, which would make the meaning of a line depend on load order. Re-claiming your own succeeds, because a mod redeclares its commands on every load.
+
+The language's own keywords are refused. A mod that could register `if` or `set` would take over every script in the game -- including maps that never asked for it, since scripts ship inside .odmap files and mods are enabled globally. Names must be an identifier: a letter, then letters, digits or underscores, up to 48 bytes.
+
+### command_remove
+
+```wat
+(import "gearbox:scripts" "command_remove" (func (param i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `name` | `i32` | pointer into your memory |
+| `name_len` | `i32` | byte length |
+
+**Returns:** `i32`
+
+Give up one of your own commands. False if it was not yours -- a mod cannot unregister another mod's.
+
+### command_count
+
+```wat
+(import "gearbox:scripts" "command_count" (func (result i32)))
+```
+
+**Returns:** `i32`
+
+How many commands YOU have claimed.
+
+### command_name
+
+```wat
+(import "gearbox:scripts" "command_name" (func (param i32 i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `index` | `i32` |  |
+| `buf` | `i32` | pointer into your memory |
+| `cap` | `i32` | byte length |
+
+**Returns:** `i32`
+
+The name of your command at index, sorted. Two-call sizing.
+
+### command_text
+
+```wat
+(import "gearbox:scripts" "command_text" (func (param i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `buf` | `i32` | pointer into your memory |
+| `cap` | `i32` | byte length |
+
+**Returns:** `i32`
+
+Inside mod_script_command: which of your commands the script ran. Empty outside that call -- there is no command then, and reporting the last one would be a stale answer that looks like a live one. Two-call sizing.
+
+### command_args
+
+```wat
+(import "gearbox:scripts" "command_args" (func (param i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `buf` | `i32` | pointer into your memory |
+| `cap` | `i32` | byte length |
+
+**Returns:** `i32`
+
+Inside mod_script_command: the rest of the script line, verbatim -- unparsed and untrimmed, because your command knows its own grammar and the engine does not. Empty outside that call. Two-call sizing.
+
+## Render
+
+Import module `gearbox:render`. Requires the `Render` capability in your manifest.
+
+### province_tint
+
+```wat
+(import "gearbox:render" "province_tint" (func (param i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `province` | `i32` | opaque province handle |
+| `rgba` | `i32` |  |
+
+**Returns:** `i32`
+
+Tint a province on the map. rgba is 0xRRGGBBAA.
+
+AN ALPHA OF ZERO REMOVES THE TINT. One call does set and clear, so a fading effect that paints transparent every frame cannot grow the list forever -- which is what a separate clear call invites.
+
+Returns false when you are already holding the maximum (4096 tints per mod, which is every province on the largest map twice over). A refusal rather than a slower game: a mod's mistake should not be paid for in frame time by a player who cannot see why.
+
+### province_label
+
+```wat
+(import "gearbox:render" "province_label" (func (param i32 i32 i32 i32) (result i32)))
+```
+
+| Parameter | Type | |
+|---|---|---|
+| `province` | `i32` | opaque province handle |
+| `text` | `i32` | pointer into your memory |
+| `text_len` | `i32` | byte length |
+| `rgba` | `i32` |  |
+
+**Returns:** `i32`
+
+Put a short label at a province. Empty text, or an alpha of zero, removes it.
+
+Truncated at 48 characters and stripped of control characters rather than refused: a label one character too long is a cosmetic mistake, and failing the call would have an author debugging a silent nothing instead of seeing a clipped word. 512 labels per mod.
+
+### clear
+
+```wat
+(import "gearbox:render" "clear" (func (result i32)))
+```
+
+**Returns:** `i32`
+
+Drop every tint and label YOU have drawn. A mod cannot clear another mod's -- and unloading a mod clears its own automatically, because a mark left behind by a mod that is no longer running is indistinguishable from the game being wrong.
+
+### tint_count
+
+```wat
+(import "gearbox:render" "tint_count" (func (result i32)))
+```
+
+**Returns:** `i32`
+
+How many tints you are currently holding.
+
+### label_count
+
+```wat
+(import "gearbox:render" "label_count" (func (result i32)))
+```
+
+**Returns:** `i32`
+
+How many labels you are currently holding.
+
 ## Exports
 
 Functions **you** provide. Only `mod_load` is required; a missing
@@ -3454,6 +3990,16 @@ Called once per frame per visible panel you registered. Never called when headle
 
 Choose this country's action for one of the AI's decision modules, in place of the built-in AI. Called once per AI country per module per turn, and only if Neural.Decide is granted. Read the position with neural.features() and the legal moves with neural.decide.action_valid(); return an action index in [0, action_count(module)). Return GEARBOX_INVALID to decide nothing this time, which is not a failure -- the built-in AI chooses instead, so a mod may answer only the turns it has an opinion about. An out-of-range or illegal answer is treated the same way. The host keeps the last word either way: whatever is returned is still put through the same legality and execution path as its own choice, so this changes WHICH legal move is made and never what a legal move is.
 
+### mod_script_command
+
+```wat
+(func (export "mod_script_command") (result i32) ...)
+```
+
+**Required:** no. **Capability:** none
+
+Called when a map script runs a command you claimed with command_add. Read which one with scripts.command_text and its arguments with scripts.command_args -- the rest of the line verbatim, unparsed and untrimmed, because your command knows its own grammar and the engine does not. Return 1 if you handled it; 0 reports "Unknown command" to the script author, which is the right answer for arguments you cannot make sense of.
+
 ## The env struct
 
 `28` bytes on wasm32. Layout is part of the ABI:
@@ -3483,3 +4029,7 @@ that many bytes, so an older mod is safe against a newer host.
 **`disclosure_field`** — `EXPENSES`=0, `DOCTRINES`=1, `TREASURY`=2, `DISTRICT_LAWS`=3
 
 **`ai_stance`** — `EXPAND`=0, `CONSOLIDATE`=1, `DEFEND`=2, `DEVELOP`=3
+
+**`field_mode`** — `hollow`=0, `persist`=1
+
+**`field_type`** — `number`=0, `text`=1
